@@ -882,6 +882,98 @@ new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(cv);
 })(performance.now());
 })();
 </script>
+<!-- Water name + smoother scrolling: paste just before </body>, after your other scripts -->
+<style>
+#water{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(300px,44vw,560px);touch-action:pan-y;cursor:crosshair}
+main section{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.tape{transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .3s}
+.big em{transition:opacity .7s ease}
+</style>
+<script>
+(()=>{
+const old=document.getElementById('liquid');
+if(!old||!window.THREE||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let R;try{R=new THREE.WebGLRenderer({alpha:true,antialias:true})}catch(e){return}
+const cv=R.domElement;cv.id='water';cv.setAttribute('aria-hidden','true');old.replaceWith(cv);
+document.querySelector('h1').className='sr';
+
+const S=new THREE.Scene(),C=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+const u={map:{value:null},wave:{value:null}};
+S.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:u,transparent:true,
+vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}',
+fragmentShader:`uniform sampler2D map,wave;varying vec2 v;
+void main(){
+  vec2 s=texture2D(wave,v).rg-.5;
+  vec4 c=texture2D(map,v+s*.07);
+  float crest=clamp(length(s)*3.,0.,1.);
+  vec3 col=mix(c.rgb,vec3(1.,.29,.11),crest);
+  float shine=max(0.,s.y-s.x)*.5;
+  gl_FragColor=vec4(col+shine,max(c.a,crest*.22));
+}`})));
+
+const GW=220;let W,H,GH,a,b,data;
+function size(){
+  W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;
+  const d=Math.min(devicePixelRatio||1,2);R.setPixelRatio(d);R.setSize(W,H,false);
+  const c=document.createElement('canvas');c.width=W*d;c.height=H*d;
+  const g=c.getContext('2d');g.scale(d,d);g.fillStyle='#111';g.textAlign='center';g.textBaseline='middle';g.font='100px Anton,Impact,sans-serif';
+  const lines=W<700?['JAFAR','BHATHIYARA']:['JAFAR BHATHIYARA'],lh=H*.82/lines.length;
+  lines.forEach((s,i)=>{g.save();g.translate(W/2,H*.09+lh*(i+.5));g.scale(W*.9/g.measureText(lines[lines.length-1]).width,lh/100);g.fillText(s,0,4);g.restore()});
+  if(u.map.value)u.map.value.dispose();
+  const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;u.map.value=t;
+  GH=Math.max(40,Math.round(GW*H/W));a=new Float32Array(GW*GH);b=new Float32Array(GW*GH);data=new Uint8Array(GW*GH*4);
+  if(u.wave.value)u.wave.value.dispose();
+  const w=new THREE.DataTexture(data,GW,GH,THREE.RGBAFormat);w.magFilter=w.minFilter=THREE.LinearFilter;u.wave.value=w;
+}
+
+// Push the water at x,y (0 to 1, measured from the bottom left)
+function drop(x,y,power,r=5){
+  const cx=x*GW|0,cy=y*GH|0;
+  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){
+    const px=cx+i,py=cy+j,k=1-Math.hypot(i,j)/r;
+    if(k>0&&px>0&&py>0&&px<GW-1&&py<GH-1)a[py*GW+px]+=power*k*k;
+  }
+}
+function step(){
+  for(let y=1;y<GH-1;y++)for(let x=1,i=y*GW+1;x<GW-1;x++,i++)
+    b[i]=((a[i-1]+a[i+1]+a[i-GW]+a[i+GW])*.5-b[i])*.982;
+  [a,b]=[b,a];
+}
+function upload(){
+  for(let y=1;y<GH-1;y++)for(let x=1;x<GW-1;x++){
+    const i=y*GW+x;
+    data[i*4]=128+(a[i+1]-a[i-1])*110;
+    data[i*4+1]=128+(a[i+GW]-a[i-GW])*110;
+  }
+  for(let i=0;i<GW*GH;i++){const x=i%GW,y=i/GW|0;if(!x||!y||x===GW-1||y===GH-1)data[i*4]=data[i*4+1]=128}
+  u.wave.value.needsUpdate=true;
+}
+
+let last=null;
+const move=e=>{
+  const r=cv.getBoundingClientRect(),p=[(e.clientX-r.left)/r.width,1-(e.clientY-r.top)/r.height];
+  if(last){const n=Math.ceil(Math.hypot(p[0]-last[0],p[1]-last[1])*40)||1;
+    for(let i=1;i<=n;i++)drop(last[0]+(p[0]-last[0])*i/n,last[1]+(p[1]-last[1])*i/n,.22)}
+  last=p;
+};
+cv.onpointermove=move;
+cv.onpointerdown=e=>{last=null;move(e);drop(last[0],last[1],1.4,8)};
+cv.onpointerleave=cv.onpointercancel=()=>last=null;
+
+let sy=scrollY,seen=true,then=0,acc=0;
+new IntersectionObserver(([e])=>seen=e.isIntersecting).observe(cv);
+function loop(t){
+  requestAnimationFrame(loop);
+  const dt=Math.min(50,t-then);then=t;
+  const v=scrollY-sy;sy=scrollY;
+  if(!seen||!a)return;
+  if(Math.abs(v)>1){const p=Math.min(.12,Math.abs(v)*.002);for(let i=0;i<3;i++)drop(Math.random(),v>0?.2:.8,p,9)}
+  for(acc+=dt;acc>=16;acc-=16)step();
+  upload();R.render(S,C);
+}
+document.fonts.load('100px Anton').catch(()=>{}).then(()=>{size();addEventListener('resize',size);requestAnimationFrame(loop)});
+})();
+</script>
 
 </body>
 </html>
