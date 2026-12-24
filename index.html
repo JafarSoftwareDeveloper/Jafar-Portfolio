@@ -357,5 +357,135 @@ if(!calm)addEventListener('pointerdown',e=>{const r=document.createElement('i');
 })();
 </script>
 <script>addEventListener('touchstart',()=>{},{passive:true})</script>
+<style>
+:root{--bg:#120a2b;--ink:#f3efff;--mute:#bcb0e4;--line:#3a2b72;--hot:#b69cff;color-scheme:dark}
+body::before{background:radial-gradient(circle at 22% 25%,#512bd499,transparent 38%),radial-gradient(circle at 80% 70%,#3ff0c522,transparent 32%),radial-gradient(circle at 75% 20%,#8b2bd455,transparent 30%)}
+body::after{background-image:linear-gradient(#b69cff10 1px,transparent 1px),linear-gradient(90deg,#b69cff10 1px,transparent 1px)}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.75}
+#menu{background:#1b1040}
+#log,.steps li,.nodes span{background-color:#ffffff10;border-color:#ffffff26}
+.nodes span{box-shadow:0 8px 0 #070319}
+.iso div{background:#231752cc;border-color:var(--hot);box-shadow:-8px 8px 0 #0006}
+.iso div.on{background:var(--hot);color:var(--bg)}
+.tape{background:#512bd4;color:#fff}
+button:hover,.send:hover,.card:hover,.steps li:hover,summary:hover{box-shadow:0 16px 36px #512bd477}
+h2:hover,.mail:hover,.role:hover,nav a:hover,#menu a:hover{text-shadow:0 8px 28px #8b6cff}
+#liquid,#liquid:hover,#liquid:active{filter:hue-rotate(100deg) brightness(1.35)!important}
+.steps li,details{transform-origin:top}
+.orbit{perspective:1400px;overflow:hidden;padding:30px 0;cursor:grab;touch-action:pan-y}
+.ring{position:relative;width:min(240px,62vw);height:230px;margin:auto;transform-style:preserve-3d}
+.ring>div{position:absolute;inset:0;padding:26px 22px;border-radius:18px;background:linear-gradient(150deg,#512bd4,#1d1148);border:1px solid #b69cff77;backface-visibility:hidden;user-select:none}
+.ring>div p{margin-top:12px;color:#e6deff}
+</style>
+<style>
+:root{--bg:#edece8;--ink:#111;--mute:#55534f;--line:#cbc9c2;--hot:#d63a00;color-scheme:light}
+body::before{display:none}
+body::after{background-image:linear-gradient(#11111109 1px,transparent 1px),linear-gradient(90deg,#11111109 1px,transparent 1px)}
+#world{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+#mb,.send,.tabs button[aria-pressed=true],.nodes span.on{color:#fff}
+#menu{background:#111;color:#edece8}
+#menu a:hover,#menu a:focus-visible{color:#ff5a2b}
+#log,.steps li{border-color:#1111111a}
+.nodes span{box-shadow:0 8px 0 var(--line)}
+.iso div{background:#fffffff0;border-color:#111;box-shadow:-8px 8px 0 #0000001a}
+button:hover,.send:hover,.card:hover,.steps li:hover,summary:hover,.nodes span:hover{box-shadow:0 18px 36px #00000021}
+h2:hover,.mail:hover,.role:hover,nav a:hover,#menu a:hover{text-shadow:none}
+#liquid:hover,#net:hover,#swarm:hover,.tape:hover{filter:drop-shadow(0 14px 14px #0002)}
+.tap{box-shadow:0 0 14px #ff4a1c}
+.tape{background:#ff4a1c;color:#111}
+footer{--mute:#a9a69e;--line:#3a3935;--hot:#ff5a2b;background:#111;color:#edece8;box-shadow:0 0 0 100vmax #111;clip-path:inset(0 -100vmax)}
+footer .send{color:#111}
+.steps li,details{transform-origin:top}
+.orbit{perspective:1400px;overflow:hidden;padding:30px 0;cursor:grab;touch-action:pan-y}
+.ring{position:relative;width:min(240px,62vw);height:230px;margin:auto;transform-style:preserve-3d}
+.ring>div{position:absolute;inset:0;padding:26px 22px;border-top:5px solid #ff4a1c;border-radius:6px;background:#111;color:#edece8;backface-visibility:hidden;user-select:none}
+.ring>div p{margin-top:12px;color:#a9a69e}
+</style>
+<script>
+(()=>{
+// Recolour the existing 2D canvases
+const map={'#0f9f95':'#8a877f','#ff5a36':'#ff4a1c','#0b5d43':'#111111','#2f7d62':'#6b6862','#19b87a':'#ff4a1c','#0b3d2e':'#111111'};
+const P=CanvasRenderingContext2D.prototype;
+['fillStyle','strokeStyle'].forEach(k=>{
+  const d=Object.getOwnPropertyDescriptor(P,k);
+  Object.defineProperty(P,k,{...d,set(v){d.set.call(this,map[v]||v)}});
+});
+// Turn the green liquid shape signal orange
+[window.WebGLRenderingContext,window.WebGL2RenderingContext].forEach(W=>{
+  if(!W)return;
+  const f=W.prototype.shaderSource;
+  W.prototype.shaderSource=function(s,src){f.call(this,s,src.replace('vec3(.05,.42,.3)+vec3(.1,.3,.18)*d+vec3(.55,.75,.62)*rim','vec3(.9,.22,.04)+vec3(.1,.18,.04)*d+vec3(.1,.45,.3)*rim'))};
+});
+setTimeout(()=>dispatchEvent(new Event('resize')),1500);
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+
+// Scroll-driven flight through a 3D service mesh
+try{
+  const R=new THREE.WebGLRenderer({alpha:true,antialias:true}),cv=R.domElement;
+  cv.id='world';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(65,1,.1,300),G=new THREE.Group();
+  S.fog=new THREE.Fog(0xedece8,12,80);S.add(G);
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  const box=new THREE.BoxGeometry(2,2,2),edge=new THREE.EdgesGeometry(box);
+  const line=new THREE.LineBasicMaterial({color:0x111111,transparent:true,opacity:.45});
+  const solid=new THREE.MeshBasicMaterial({color:0xff4a1c,transparent:true,opacity:.8});
+  const nodes=Array.from({length:60},(_,i)=>{
+    const m=new THREE.LineSegments(edge,line);
+    m.position.set((i%2?1:-1)*rnd(7,22),rnd(-13,13),-i*2.7);
+    m.scale.setScalar(rnd(.5,1.7));
+    if(i%7===0)m.add(new THREE.Mesh(box,solid));
+    G.add(m);return m;
+  });
+  const pairs=nodes.slice(2).map((n,i)=>[nodes[i].position,n.position]);
+  G.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pairs.flat()),new THREE.LineBasicMaterial({color:0x111111,transparent:true,opacity:.2})));
+  const packets=new THREE.Points(new THREE.BufferGeometry().setFromPoints(pairs.map(p=>p[0])),new THREE.PointsMaterial({color:0xff4a1c,size:.6}));
+  packets.frustumCulled=false;G.add(packets);
+  const at=packets.geometry.attributes.position,v=new THREE.Vector3();
+  const size=()=>{R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();G.scale.x=Math.max(.45,Math.min(1,C.aspect))};
+  size();addEventListener('resize',size);
+  let mx=0,my=0,z=20;
+  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+  const fly=t=>{
+    const k=scrollY/(document.documentElement.scrollHeight-innerHeight||1);
+    z+=(20-k*150-z)*.06;
+    C.position.x+=(mx*5-C.position.x)*.04;
+    C.position.y+=(-my*4-C.position.y)*.04;
+    C.position.z=z;C.rotation.z=k*.5;
+    nodes.forEach((n,i)=>{n.rotation.x=t/3000+i;n.rotation.y=t/4000+i});
+    pairs.forEach(([a,b],i)=>{v.lerpVectors(a,b,(t/2000+i*.13)%1);at.setXYZ(i,v.x,v.y,v.z)});
+    at.needsUpdate=true;R.render(S,C);requestAnimationFrame(fly);
+  };
+  requestAnimationFrame(fly);
+}catch(e){console.warn(e)}
+
+// Experience becomes a draggable 3D ring
+const sec=[...document.querySelectorAll('main section')].find(s=>s.querySelector('h2')?.textContent.trim()==='Experience');
+if(sec){
+  const ring=sec.querySelector('.cols'),stage=document.createElement('div');
+  stage.className='orbit';ring.before(stage);stage.append(ring);ring.className='ring';
+  const cards=[...ring.children];
+  cards.forEach(c=>{c.onpointermove=c.onpointerleave=null;c.style.transform=''});
+  let a=0,drag=null,r=0;
+  const place=()=>{r=ring.offsetWidth*1.1;cards.forEach((c,i)=>c.style.transform=`rotateY(${i*360/cards.length}deg) translateZ(${r}px)`)};
+  place();addEventListener('resize',place);
+  stage.onpointerdown=e=>{drag=e.clientX;stage.setPointerCapture(e.pointerId)};
+  stage.onpointermove=e=>{if(drag===null)return;a+=(e.clientX-drag)*.4;drag=e.clientX};
+  stage.onpointerup=stage.onpointercancel=()=>drag=null;
+  (function spin(){if(drag===null)a-=.2;ring.style.transform=`translateZ(${-r}px) rotateY(${a}deg)`;requestAnimationFrame(spin)})();
+}
+
+// Projects and process steps swing in
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  e.target.animate([{opacity:0,transform:'perspective(900px) rotateX(-70deg) translateY(60px)'},{opacity:1,transform:'perspective(900px)'}],
+    {duration:900,delay:[...e.target.parentNode.children].indexOf(e.target)%5*110,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+}),{threshold:.15});
+document.querySelectorAll('.steps li,details').forEach(el=>io.observe(el));
+})();
+</script>
+<style>
+#net{background:#f9f7f7;border-radius:24px;height:clamp(440px,55vw,560px)}
+#swarm{background:#fff;border-radius:24px}
+</style>
 </body>
 </html>
