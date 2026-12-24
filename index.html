@@ -1,680 +1,314 @@
-<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jafar Bhathiyara | Senior Full-Stack .NET Engineer</title>
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        bgMain: '#050816',
-                        primary: '#2563EB',
-                        accent: '#38BDF8',
-                        textMain: '#FFFFFF',
-                        textMuted: '#CBD5E1',
-                    },
-                    fontFamily: {
-                        heading: ['Space Grotesk', 'sans-serif'],
-                        body: ['Inter', 'sans-serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        :root {
-            --primary: #2563EB;
-            --accent: #38BDF8;
-        }
-
-        body {
-            background-color: #050816;
-            color: #FFFFFF;
-            overflow-x: hidden;
-            cursor: none;
-        }
-
-        /* Custom Cursor */
-        .cursor-dot {
-            width: 8px; height: 8px; background-color: var(--accent);
-            border-radius: 50%; position: fixed; top: 0; left: 0;
-            pointer-events: none; z-index: 9999; transform: translate(-50%, -50%);
-        }
-        .cursor-outline {
-            width: 40px; height: 40px; border: 1px solid rgba(56, 189, 248, 0.5);
-            border-radius: 50%; position: fixed; top: 0; left: 0;
-            pointer-events: none; z-index: 9998; transform: translate(-50%, -50%);
-            transition: width 0.2s, height 0.2s, background-color 0.2s;
-        }
-
-        /* Glassmorphism */
-        .glass {
-            background: rgba(255, 255, 255, 0.03);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-        }
-        
-        .glass-card {
-            transition: all 0.4s ease;
-        }
-        .glass-card:hover {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 0 30px rgba(37, 99, 235, 0.2);
-        }
-
-        /* Background Elements */
-        .bg-blob {
-            position: fixed; border-radius: 50%; filter: blur(120px);
-            z-index: -1; animation: float 20s infinite alternate; opacity: 0.4;
-        }
-        .blob-1 { top: -10%; left: -10%; width: 500px; height: 500px; background: var(--primary); }
-        .blob-2 { bottom: -10%; right: -10%; width: 600px; height: 600px; background: #1e1b4b; }
-        
-        @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            100% { transform: translate(100px, 50px) scale(1.2); }
-        }
-
-        #particles-js { position: fixed; width: 100%; height: 100%; z-index: -1; opacity: 0; }
-
-        /* Timeline Formatting */
-        .timeline-line {
-            width: 2px; background: linear-gradient(to bottom, transparent, var(--primary), var(--accent), transparent);
-            position: absolute; left: 50%; top: 0; bottom: 0; transform: translateX(-50%);
-            box-shadow: 0 0 15px var(--primary); transform-origin: top;
-        }
-        @media (max-width: 768px) { .timeline-line { left: 24px; } }
-
-        /* Gradient Text */
-        .text-gradient {
-            background: linear-gradient(to right, var(--textMain), var(--accent));
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        }
-
-        /* Intro Screen */
-        #intro-screen {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: var(--bgMain); z-index: 50; display: flex; align-items: center; justify-content: center;
-        }
-        .intro-line {
-            height: 2px; width: 0; background: var(--accent); box-shadow: 0 0 20px var(--accent);
-        }
-        .char { display: inline-block; opacity: 0; transform: translateY(20px); }
-
-        /* Tech Sphere */
-        .tagcloud { font-family: 'Space Grotesk', sans-serif; font-weight: 600; color: var(--accent); margin: 0 auto;}
-        .tagcloud--item:hover { color: var(--textMain); }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bgMain); }
-        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jafar Bhathiyara, Senior .NET Engineer</title>
+<meta name="claude:search" content="Portfolio website of Jafar Bhathiyara, a senior .NET engineer. Visitors read about his backend and microservices skills, projects, experience and contact details. Dark blue, animated, single page.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c2a2f;--ink:#f2f0e9;--mute:#a3bcb9;--line:#28525a;--hot:#e3b873;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Instrument Sans',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}a:focus-visible,summary:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+h1,h2,summary b,.big{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.02}
+.w{max-width:1100px;margin:auto;padding:0 22px}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-top:20px;padding-bottom:20px}
+nav a{text-decoration:none;margin-left:18px}nav b{color:var(--hot)}
+#load{position:fixed;inset:0;z-index:9;background:var(--hot);color:var(--bg);display:grid;place-items:center;font:800 clamp(32px,8vw,72px) 'Bricolage Grotesque',sans-serif;transition:transform .7s cubic-bezier(.7,0,.2,1);pointer-events:none}
+#load.done{transform:translateY(-101%)}
+h1{font-size:clamp(52px,13vw,160px);letter-spacing:-.035em;margin:8vh 0 20px}
+.lead{max-width:34em;color:var(--mute);font-size:20px}
+.flow{display:flex;align-items:center;margin:52px 0 8px;overflow-x:auto;padding:10px 0}
+.flow span{border:1px solid var(--line);border-radius:40px;padding:9px 16px;white-space:nowrap;animation:lit 3s infinite;animation-delay:calc(var(--i)*.6s)}
+.flow i{flex:1;min-width:26px;height:1px;background:var(--line)}
+@keyframes lit{0%,18%{background:var(--hot);color:var(--bg);border-color:var(--hot)}30%,100%{background:transparent}}
+section{padding-top:110px}
+h2{font-size:clamp(34px,6vw,64px);margin-bottom:30px}
+.big{font-size:clamp(26px,4vw,44px);font-weight:500;line-height:1.25}
+.big em{font-style:normal;transition:opacity .2s}
+.stats{display:flex;flex-wrap:wrap;gap:20px 64px;margin-top:40px;color:var(--mute)}
+.stats b{display:block;font:800 56px/1.1 'Bricolage Grotesque',sans-serif;color:var(--hot)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+.cols div{border-top:2px solid var(--hot);padding-top:14px}.cols p,details p,li{color:var(--mute)}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:28px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline;transition:padding .25s,color .25s}
+summary b{font-size:clamp(26px,4.5vw,48px);font-weight:800}
+summary:hover,details[open] summary{color:var(--hot);padding-left:14px}
+details>div{padding:0 14px 30px;max-width:46em}ul{padding-left:18px;margin-top:8px}
+.tape{margin-top:110px;background:var(--hot);color:var(--bg);overflow:hidden;white-space:nowrap;padding:16px 0;font:800 26px 'Bricolage Grotesque',sans-serif}
+.tape div{display:inline-block;animation:run 30s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+footer{padding-top:110px;padding-bottom:40px}
+.mail{font:800 clamp(24px,5.4vw,60px)/1.2 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:60px;border-top:1px solid var(--line);padding-top:20px;color:var(--mute)}
+#net{display:block;width:100%;height:clamp(320px,55vw,520px);cursor:grab;touch-action:pan-y;margin-top:30px}#net:active{cursor:grabbing}
+.hint{color:var(--mute);text-align:center;font-size:15px}
+h1{transform-origin:left;text-shadow:1px 1px 0 #2f6a70,2px 2px 0 #2a5f66,3px 3px 0 #25555c,4px 4px 0 #214b52,5px 5px 0 #1c4148,6px 6px 0 #18373e,14px 18px 30px #0008}
+.cols>div,.stats>div{transition:transform .15s;transform-style:preserve-3d;padding-bottom:12px}
+#mb{position:fixed;z-index:8;right:22px;top:calc(14px + env(safe-area-inset-top,0px));font:600 16px 'Instrument Sans',sans-serif;background:var(--hot);color:var(--bg);border:0;border-radius:40px;padding:12px 24px;cursor:pointer}
+#menu{position:fixed;inset:0;z-index:7;background:#123c42;display:flex;flex-direction:column;justify-content:center;padding:0 10vw;visibility:hidden;clip-path:circle(0 at 92% 5%);transition:clip-path .7s,visibility .7s}
+#menu.open{visibility:visible;clip-path:circle(150% at 92% 5%)}
+#menu a{font:800 clamp(48px,11vw,110px)/1.2 'Bricolage Grotesque',sans-serif;text-decoration:none;transition:transform .3s,color .3s}#menu a:hover,#menu a:focus-visible{color:var(--hot);transform:translateX(30px) skewX(-8deg)}
+#dot{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid var(--hot);border-radius:50%;pointer-events:none;z-index:10;opacity:0;transition:width .2s,height .2s,margin .2s}#dot.big-dot{width:64px;height:64px;margin:-32px}
+#peek{position:fixed;left:0;top:0;width:250px;height:160px;border-radius:14px;pointer-events:none;z-index:6;opacity:0;display:grid;place-items:center;text-align:center;padding:16px;background:var(--hot);color:var(--bg);font:800 26px/1.15 'Bricolage Grotesque',sans-serif;transition:opacity .2s;box-shadow:0 24px 50px #0009}
+main section{transform-origin:0 0}
+.say{font-size:clamp(20px,3vw,32px);line-height:2.2;margin-bottom:30px}.say input{font:inherit;color:var(--hot);background:none;border:0;border-bottom:2px solid var(--line);width:9em;max-width:100%}.say input:focus{outline:0;border-color:var(--hot)}
+.send{display:inline-block;background:var(--hot);color:var(--bg);border-radius:40px;padding:16px 32px;font-weight:600;text-decoration:none;margin-bottom:40px;transition:transform .2s}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.tabs button{font:600 15px 'Instrument Sans',sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:40px;padding:11px 20px;cursor:pointer;transition:.2s}.tabs button:hover{border-color:var(--hot);transform:translateY(-3px)}.tabs button[aria-pressed=true]{background:var(--hot);color:var(--bg)}
+.card{display:inline-block;width:100%;border-left:3px solid var(--hot);padding:6px 0 6px 18px;margin-bottom:18px;animation:flip .6s both;animation-delay:calc(var(--i)*.1s);color:var(--mute)}.card b{display:block;color:var(--ink);font-size:20px}
+#panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 28px}
+@keyframes flip{from{opacity:0;transform:perspective(600px) rotateX(-80deg)}}
+.nodes{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:28px;perspective:700px}.nodes span{border:1px solid var(--line);border-radius:14px;padding:28px 10px;text-align:center;transition:.3s;box-shadow:0 8px 0 #061a1e}.nodes span.on{background:var(--hot);color:var(--bg);transform:translateY(-8px) rotateX(14deg)}.nodes span.off{border-color:#ff6b6b;color:#ff6b6b;border-style:dashed}
+#log{min-height:150px;background:#071c20;border-radius:14px;padding:18px 18px 18px 40px;font-size:15px}
+#bar{position:fixed;top:0;left:0;height:4px;width:100%;background:var(--hot);z-index:8;transform-origin:left;transform:scaleX(0)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:30px;align-items:center}
+.scene{height:430px;perspective:1300px;display:grid;place-items:center}
+.iso{position:relative;width:min(230px,62vw);aspect-ratio:1;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-42deg);--gap:52px}
+.iso div{position:absolute;inset:0;border:1px solid #5fb7a8;background:#17474ed9;border-radius:10px;display:flex;align-items:flex-end;padding:12px;font-weight:600;transform:translateZ(calc((var(--n) - 2)*var(--gap)));transition:transform .4s,background .3s,color .3s;box-shadow:-8px 8px 0 #061a1e66}
+.iso div.on{background:#e3b873;color:#0c2a2f;transform:translate3d(24px,-24px,calc((var(--n) - 2)*var(--gap)))}
+.layers button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:600 18px 'Instrument Sans',sans-serif;padding:14px 0;cursor:pointer}
+.layers button[aria-pressed=true]{color:var(--hot)}#gap{width:100%;accent-color:#e3b873}
+#info{min-height:5em;color:var(--mute);margin:16px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;list-style:none;padding:0;perspective:1000px}
+.steps li{background:#123c42;border-radius:4px 28px 4px 4px;padding:22px 18px;color:var(--mute);transition:transform .4s,box-shadow .4s}
+.steps li b{display:block;color:var(--ink);font-size:19px;margin-bottom:8px}
+.steps li:hover{transform:rotateY(-12deg) translateY(-10px);box-shadow:14px 18px 30px #0007}
+h2,.tape,.mail{font-family:Anton,Impact,sans-serif!important;font-weight:400!important}h2{font-size:clamp(46px,9vw,108px);text-transform:uppercase}
+.role{font:400 clamp(34px,7vw,82px)/1.2 Anton,Impact,sans-serif;text-transform:uppercase;text-align:center;color:transparent;-webkit-text-stroke:1.5px var(--ink);margin-top:6vh}
+#liquid{display:block;width:100vw;margin-left:calc(50% - 50vw);height:clamp(300px,44vw,560px);touch-action:pan-y}
+h1.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.role~.lead{margin:0 auto;text-align:center}
+@media(prefers-reduced-motion:reduce){.card{animation:none}#dot,#peek{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto}#load{display:none}}
+</style>
 </head>
-<body class="font-body text-textMuted antialiased">
+<body>
+<div id="load" aria-hidden="true">Hello</div>
+<nav class="w"><strong>Jafar Bhathiyara <b>.NET</b></strong><button id="mb" aria-expanded="false" aria-controls="menu">Menu</button></nav>
+<div id="menu"><a href="#about">About</a><a href="#stack">Stack</a><a href="#skills">Skills</a><a href="#lab">Live demo</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+<div id="dot" aria-hidden="true"></div><div id="peek" aria-hidden="true"></div>
+<main class="w">
+<header>
+<p class="role">Senior .NET Engineer</p>
+<h1>Jafar<br>Bhathiyara</h1>
+<canvas id="liquid" aria-hidden="true"></canvas>
+<p class="lead">Senior .NET engineer building backends and microservices. Based in Surat, India, and open to remote work or relocation.</p>
+<div class="flow" aria-label="Request flow: client, API, RabbitMQ, service, database"><span style="--i:0">Client</span><i></i><span style="--i:1">ASP.NET Core API</span><i></i><span style="--i:2">RabbitMQ</span><i></i><span style="--i:3">Service</span><i></i><span style="--i:4">SQL + Redis</span></div>
+<canvas id="net" role="img" aria-label="Rotating 3D network of the technologies Jafar uses"></canvas>
+<p class="hint">Drag to spin the network</p>
+</header>
 
-    <!-- Cursor & Backgrounds -->
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
-    <div class="bg-blob blob-1"></div>
-    <div class="bg-blob blob-2"></div>
-    <div id="particles-js"></div>
+<section id="about">
+<h2>About me</h2>
+<p class="big" id="words">I have spent 8+ years building enterprise applications for insurance, lending and CRM. I design architecture, tune databases, solve production issues and lead a team of 3 to 5 developers.</p>
+<div class="stats"><div><b>8+</b>years of experience</div><div><b>40%</b>better application performance</div><div><b>35%</b>lower average API response time</div></div>
+</section>
 
-    <!-- Intro Sequence -->
-    <div id="intro-screen">
-        <div class="intro-line"></div>
-    </div>
+<section>
+<h2>What I do</h2>
+<div class="cols">
+<div><h3>Backend and architecture</h3><p>C#, .NET 6/7/8, ASP.NET Core, Web API, Clean Architecture, microservices and event-driven design.</p></div>
+<div><h3>Data and performance</h3><p>SQL Server, schema design, indexing, query tuning, execution plans and Redis caching.</p></div>
+<div><h3>Cloud and delivery</h3><p>Azure, Docker, Oracle Cloud, xUnit, Postman, Git, plus Angular and AngularJS front ends.</p></div>
+</div>
+</section>
 
-    <!-- Main Content -->
-    <main id="main-content" class="opacity-0">
-        
-        <!-- Hero Section -->
-        <section class="min-h-screen flex flex-col justify-center items-center relative px-6 text-center">
-            <h1 id="hero-name" class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-textMain tracking-tighter mb-4 text-gradient">
-                JAFAR BHATHIYARA
-            </h1>
-            <div id="hero-roles" class="flex flex-col md:flex-row gap-2 md:gap-4 text-lg md:text-xl font-medium text-accent mb-8 flex-wrap justify-center">
-                <span>Senior Software Engineer</span>
-                <span class="hidden md:block">•</span>
-                <span>.NET Full-Stack</span>
-                <span class="hidden md:block">•</span>
-                <span>ASP.NET Core</span>
-                <span class="hidden md:block">•</span>
-                <span>Azure</span>
-            </div>
-            
-            <p id="hero-sub" class="text-textMuted max-w-2xl mb-12 text-lg">
-                8+ years of expertise in building scalable enterprise applications, optimizing performance by up to 40%, and architecting clean, cloud-native solutions.
-            </p>
+<section id="stack">
+<h2>Inside a system I build</h2>
+<div class="two">
+<div class="scene" aria-hidden="true"><div class="iso" id="iso"><div style="--n:0">Delivery</div><div style="--n:1">Data</div><div style="--n:2">Messaging</div><div style="--n:3">API</div><div style="--n:4">Interface</div></div></div>
+<div><div class="layers" id="layers"></div><p id="info" aria-live="polite"></p><label for="gap">Pull the layers apart</label><input id="gap" type="range" min="20" max="80" value="52"></div>
+</div>
+</section>
 
-            <div id="hero-cta" class="flex flex-col sm:flex-row gap-6 z-10">
-                <a href="#experience" class="magnetic-btn glass px-8 py-4 rounded-full font-semibold text-textMain border border-primary hover:bg-primary/20 transition-all">
-                    View My Process
-                </a>
-                <a href="#contact" class="magnetic-btn px-8 py-4 rounded-full font-semibold text-textMain bg-primary hover:bg-primary/80 transition-all shadow-[0_0_20px_rgba(37,99,235,0.4)]">
-                    Hire Me
-                </a>
-            </div>
+<section>
+<h2>From requirement to release</h2>
+<ol class="steps">
+<li><b>1. Understand</b>I analyze client requirements, such as turning sales pricing rules into software.</li>
+<li><b>2. Design</b>I set service boundaries and review the technical design with the team.</li>
+<li><b>3. Model data</b>I design schemas, indexes and stored procedures around real queries.</li>
+<li><b>4. Build</b>I plan delivery, allocate tasks across 3 to 5 developers and mentor them.</li>
+<li><b>5. Verify and support</b>xUnit and Postman tests, peer review, then resolving production issues.</li>
+</ol>
+</section>
 
-            <!-- Scroll Indicator -->
-            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce opacity-50">
-                <i class="fa-solid fa-chevron-down text-2xl"></i>
-            </div>
-        </section>
+<section id="skills">
+<h2>Explore my skills</h2>
+<div class="tabs" id="tabs"></div>
+<div id="panel" aria-live="polite"></div>
+</section>
 
-        <!-- Executive Summary & Metrics -->
-        <section id="about" class="py-24 px-6 md:px-20 max-w-7xl mx-auto">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <div class="reveal-text-container">
-                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-textMain mb-6">Professional Summary</h2>
-                    <p class="text-lg leading-relaxed mb-6 about-line">
-                        Senior Full-Stack Engineer with proven ability to deliver end-to-end solutions from architecture to deployment. Strong focus on performance optimization, clean architecture, and responsive user interfaces.
-                    </p>
-                    <p class="text-lg leading-relaxed mb-8 about-line">
-                        Experienced in leading technical initiatives that drive business growth, reduce technical debt, and ensure operational efficiency using modern cloud technologies like Azure and advanced .NET ecosystems.
-                    </p>
-                </div>
-                
-                <!-- Tangible Achievements -->
-                <div class="grid grid-cols-2 gap-6">
-                    <div class="glass glass-card p-6 rounded-2xl text-center" data-tilt>
-                        <div class="text-4xl font-heading font-bold text-accent mb-2"><span class="counter" data-target="8">0</span>+</div>
-                        <div class="text-xs uppercase tracking-widest text-textMuted mt-2">Years Experience</div>
-                    </div>
-                    <div class="glass glass-card p-6 rounded-2xl text-center" data-tilt>
-                        <div class="text-4xl font-heading font-bold text-accent mb-2">$<span class="counter" data-target="500">0</span>K</div>
-                        <div class="text-xs uppercase tracking-widest text-textMuted mt-2">Saved Annually</div>
-                    </div>
-                    <div class="glass glass-card p-6 rounded-2xl text-center" data-tilt>
-                        <div class="text-4xl font-heading font-bold text-accent mb-2"><span class="counter" data-target="40">0</span>%</div>
-                        <div class="text-xs uppercase tracking-widest text-textMuted mt-2">Performance Boost</div>
-                    </div>
-                    <div class="glass glass-card p-6 rounded-2xl text-center" data-tilt>
-                        <div class="text-4xl font-heading font-bold text-accent mb-2"><span class="counter" data-target="60">0</span>%</div>
-                        <div class="text-xs uppercase tracking-widest text-textMuted mt-2">Load Time Reduced</div>
-                    </div>
-                </div>
-            </div>
-        </section>
+<section id="lab">
+<h2>Try my architecture</h2>
+<p class="lead">A small simulation of caching, messaging and failure handling.</p>
+<div class="nodes"><span id="nA">API</span><span id="nR">Redis</span><span id="nD">SQL Server</span><span id="nQ">RabbitMQ: <b id="qn">0</b></span><span id="nS">Worker</span></div>
+<div class="tabs"><button id="bGet">Read a policy</button><button id="bPost">Send an order</button><button id="bDup">Send it again</button><button id="bDown" aria-pressed="false">Stop the worker</button></div>
+<ol id="log" aria-live="polite"><li>Press a button to send a request.</li></ol>
+</section>
 
-        <!-- Professional Experience Timeline -->
-        <section id="experience" class="py-24 px-6 md:px-12 relative max-w-6xl mx-auto">
-            <div class="text-center mb-20">
-                <h2 class="font-heading text-4xl md:text-5xl font-bold text-textMain mb-4">Career Progression</h2>
-                <p class="text-accent">A detailed look at my process and enterprise contributions.</p>
-            </div>
-            
-            <div class="relative">
-                <div class="timeline-line timeline-progress"></div>
+<section id="work">
+<h2>Selected work</h2>
+<details open><summary><b>Insurance platform</b><span>Velit Solutions</span></summary><div><p>An enterprise platform on ASP.NET Core Web API and Clean Architecture, for roughly 1,000 to 10,000 users.</p><ul><li>SQL indexing, query tuning and Redis caching improved performance by 40%.</li><li>Microservice boundaries with JWT and OAuth 2.0 contributed to a 35% drop in API response times.</li></ul></div></details>
+<details><summary><b>Event-driven microservices</b><span>Personal project</span></summary><div><p>A .NET 8 system using RabbitMQ, Redis and Serilog, containerized with Docker on Oracle Cloud, with a Flutter client. Built around idempotent processing and failure-aware message handling.</p></div></details>
+<details><summary><b>Loan management system</b><span>Aether Industries</span></summary><div><p>Backend services and AngularJS modules for a system handling 5,000+ transactions a day, with secure document storage on Azure Blob Storage.</p></div></details>
+<details><summary><b>CRM and machine costing</b><span>Weavetech Engineers</span></summary><div><p>A CRM and real-time costing app in ASP.NET Core, SQL Server and AngularJS that automated complex pricing for the sales team.</p></div></details>
+</section>
 
-                <!-- Job 1 -->
-                <div class="mb-24 flex justify-between items-center w-full timeline-item md:flex-row flex-col relative">
-                    <div class="order-1 md:w-[45%] hidden md:block text-right pr-8">
-                        <span class="text-accent font-bold text-xl tracking-wider">Nov 2024 – Present</span>
-                    </div>
-                    <div class="z-20 flex items-center justify-center order-1 bg-bgMain shadow-[0_0_15px_#2563EB] w-12 h-12 rounded-full border-4 border-primary absolute left-[24px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2">
-                        <i class="fa-solid fa-briefcase text-xs text-white"></i>
-                    </div>
-                    <div class="order-1 glass glass-card rounded-2xl p-8 md:w-[45%] w-full ml-12 md:ml-0" data-tilt data-tilt-max="5">
-                        <span class="md:hidden text-accent font-bold text-sm tracking-wider block mb-2">Nov 2024 – Present</span>
-                        <h3 class="font-heading text-2xl font-bold text-textMain">Velit Solutions</h3>
-                        <h4 class="text-primary font-semibold mb-4 text-lg">Senior Software Developer</h4>
-                        <ul class="space-y-3 text-sm text-textMuted">
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Architected</strong> a next-generation insurance platform using ASP.NET Core 7 Web API and AngularJS, improving system performance by 40%.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Implemented</strong> Razor Pages for admin interfaces with AJAX-driven real-time data updates.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Designed</strong> RESTful microservices with JWT authentication, reducing API response times by 35%.</span></li>
-                        </ul>
-                    </div>
-                </div>
+<section>
+<h2>Experience</h2>
+<div class="cols">
+<div><h3>Senior Software Developer</h3><p>Velit Solutions<br>Nov 2024 to present</p></div>
+<div><h3>Software Developer</h3><p>Aether Industries<br>Jun 2023 to Nov 2024</p></div>
+<div><h3>IT Specialist</h3><p>Weavetech Engineers<br>Mar 2020 to Jun 2023</p></div>
+<div><h3>EDP In-charge</h3><p>Bhagwati Gourmet Food<br>Jun 2018 to Mar 2020</p></div>
+<div><h3>MCA, 2018</h3><p>Veer Narmad South Gujarat University<br>First Class</p></div>
+<div><h3>BCA, 2015</h3><p>Shri Madhav Institute<br>First Class</p></div>
+</div>
+</section>
+</main>
 
-                <!-- Job 2 -->
-                <div class="mb-24 flex justify-between items-center w-full timeline-item md:flex-row-reverse flex-col relative">
-                    <div class="order-1 md:w-[45%] hidden md:block text-left pl-8">
-                        <span class="text-accent font-bold text-xl tracking-wider">Jun 2023 – Nov 2024</span>
-                    </div>
-                    <div class="z-20 flex items-center justify-center order-1 bg-bgMain shadow-[0_0_15px_#2563EB] w-12 h-12 rounded-full border-4 border-primary absolute left-[24px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2">
-                        <i class="fa-solid fa-code text-xs text-white"></i>
-                    </div>
-                    <div class="order-1 glass glass-card rounded-2xl p-8 md:w-[45%] w-full ml-12 md:ml-0" data-tilt data-tilt-max="5">
-                        <span class="md:hidden text-accent font-bold text-sm tracking-wider block mb-2">Jun 2023 – Nov 2024</span>
-                        <h3 class="font-heading text-2xl font-bold text-textMain">Aether Industries Ltd</h3>
-                        <h4 class="text-primary font-semibold mb-4 text-lg">Software Developer</h4>
-                        <ul class="space-y-3 text-sm text-textMuted">
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Developed</strong> core modules of AIRIS platform using ASP.NET MVC 5 and AngularJS with Razor partial views.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Built</strong> a Loan Management System with AJAX-enabled forms, processing 5,000+ daily transactions.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Integrated</strong> Azure Blob Storage for document management with file uploads and previews.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Implemented</strong> responsive dashboards using Bootstrap and Razor Pages.</span></li>
-                        </ul>
-                    </div>
-                </div>
+<div class="tape" aria-hidden="true"><div id="tape">C# · ASP.NET Core · SQL Server · RabbitMQ · Redis · Azure · Docker · Angular ·&nbsp;</div></div>
 
-                <!-- Job 3 -->
-                <div class="mb-24 flex justify-between items-center w-full timeline-item md:flex-row flex-col relative">
-                    <div class="order-1 md:w-[45%] hidden md:block text-right pr-8">
-                        <span class="text-accent font-bold text-xl tracking-wider">Mar 2020 – Jun 2023</span>
-                    </div>
-                    <div class="z-20 flex items-center justify-center order-1 bg-bgMain shadow-[0_0_15px_#2563EB] w-12 h-12 rounded-full border-4 border-primary absolute left-[24px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2">
-                        <i class="fa-solid fa-database text-xs text-white"></i>
-                    </div>
-                    <div class="order-1 glass glass-card rounded-2xl p-8 md:w-[45%] w-full ml-12 md:ml-0" data-tilt data-tilt-max="5">
-                        <span class="md:hidden text-accent font-bold text-sm tracking-wider block mb-2">Mar 2020 – Jun 2023</span>
-                        <h3 class="font-heading text-2xl font-bold text-textMain">Weavetech Engineers Ltd</h3>
-                        <h4 class="text-primary font-semibold mb-4 text-lg">IT Specialist</h4>
-                        <ul class="space-y-3 text-sm text-textMuted">
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Designed</strong> CRM system using ASP.NET Core 3.1, Razor Pages, and jQuery AJAX.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Created</strong> interactive machine costing modules with real-time calculations using AngularJS directives.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Developed</strong> responsive reporting interfaces loading data via Web API backend.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Optimized</strong> frontend performance by implementing lazy loading and bundling/minification.</span></li>
-                        </ul>
-                    </div>
-                </div>
+<footer class="w" id="contact">
+<h2>Let’s talk about your backend</h2>
+<p class="say">Hi Jafar, I’m <input id="f1" aria-label="Your name" placeholder="your name"> from <input id="f2" aria-label="Your company" placeholder="company">. Let’s talk about <input id="f3" aria-label="Topic" placeholder="a .NET role">.</p>
+<a class="send" id="send" href="mailto:hbhathiyara1010@gmail.com">Write this email</a><br>
+<a class="mail" href="mailto:hbhathiyara1010@gmail.com">hbhathiyara1010@gmail.com</a>
+<p><a href="tel:+917016240376">+91 70162 40376</a></p>
+<div class="meta"><span>Surat, India: <span id="time"></span></span><a href="#">Back to top</a></div>
+</footer>
+<script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,load=document.getElementById('load');
+const hi=['Hello','નમસ્તે','नमस्ते','Hallo','Bonjour'];let n=0;
+const t=setInterval(()=>{n+=4;load.textContent=hi[Math.min(hi.length-1,n/20|0)]+' '+Math.min(n,100)+'%';if(n>=100){clearInterval(t);load.classList.add('done')}},60);
+const mb=document.getElementById('mb'),menu=document.getElementById('menu');
+function nav(o){menu.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu'}
+mb.onclick=()=>nav(!menu.classList.contains('open'));menu.onclick=()=>nav(false);addEventListener('keydown',e=>{if(e.key==='Escape')nav(false)});
+const S={
+'Backend':[['ASP.NET Core and Web API','REST APIs on .NET 6, 7 and 8 with async/await, plus MVC.'],['Data access','Entity Framework Core for modelling, Dapper and LINQ for queries.'],['Security','JWT and OAuth 2.0 across service boundaries.']],
+'Architecture':[['Microservices','Designed a complete microservices architecture with decoupled boundaries.'],['Clean Architecture and SOLID','Applied on an enterprise insurance platform, with design patterns.'],['Messaging','RabbitMQ, event-driven design, idempotency and failure handling.']],
+'Database':[['Query tuning','Indexing, execution plans and stored procedures in SQL Server.'],['Caching','Redis, part of a 40% overall performance improvement.'],['Schema design','Database design from client requirements.']],
+'Cloud':[['Azure','App Services, Azure SQL, Blob Storage and Key Vault.'],['Containers','Docker, with a personal project hosted on Oracle Cloud.'],['Quality','xUnit, Postman, Swagger, Serilog and Git.']],
+'Leadership':[['Team lead','Leading 3 to 5 developers and allocating tasks.'],['Design reviews','Requirements analysis, technical design and code reviews.'],['Production support','Independently investigating and resolving issues.']]};
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel');
+function show(k){panel.innerHTML=S[k].map((c,i)=>`<div class="card" style="--i:${i}"><b>${c[0]}</b>${c[1]}</div>`).join('');[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}
+Object.keys(S).forEach(k=>{const b=document.createElement('button');b.textContent=k;b.onclick=()=>show(k);tabs.append(b)});show('Backend');
+const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
+let cached=false,down=false,queue=[],seen=new Set(),id=0,job=Promise.resolve();
+function log(m){const l=document.createElement('li');l.textContent=m;$('log').prepend(l);while($('log').children.length>6)$('log').lastChild.remove()}
+async function hit(n){$(n).classList.add('on');await wait(350);$(n).classList.remove('on')}
+const run=fn=>job=job.then(fn);
+$('bGet').onclick=()=>run(async()=>{await hit('nA');await hit('nR');if(cached)log('Cache hit: Redis answered, SQL Server not touched.');else{await hit('nD');cached=true;log('Cache miss: read from SQL Server, then stored in Redis.')}});
+async function drain(){while(!down&&queue.length){const m=queue.shift();$('qn').textContent=queue.length;await hit('nS');if(seen.has(m))log(`Order ${m} already processed: duplicate ignored.`);else{seen.add(m);await hit('nD');cached=false;log(`Order ${m} saved. Cache cleared.`)}}}
+function publish(m){run(async()=>{await hit('nA');await hit('nQ');queue.push(m);$('qn').textContent=queue.length;log(down?`Order ${m} is waiting safely in the queue.`:`Order ${m} published.`);await drain()})}
+$('bPost').onclick=()=>publish(++id);
+$('bDup').onclick=()=>id?publish(id):log('Send an order first.');
+$('bDown').onclick=()=>{down=!down;$('bDown').textContent=down?'Restart the worker':'Stop the worker';$('bDown').setAttribute('aria-pressed',down);$('nS').classList.toggle('off',down);log(down?'Worker stopped. The API still accepts orders.':'Worker restarted.');run(drain)};
+const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight||1)})`,{passive:true});
+if(!still){const count=new IntersectionObserver((es,o)=>es.forEach(e=>{if(!e.isIntersecting)return;o.unobserve(e.target);const el=e.target,n=parseInt(el.textContent),s=el.textContent.replace(n,''),t0=performance.now();(function up(t){const k=Math.max(0,Math.min(1,(t-t0)/1200));el.textContent=Math.round(n*k)+s;if(k<1)requestAnimationFrame(up)})(t0)}));document.querySelectorAll('.stats b').forEach(el=>count.observe(el))}
+const L=[['Interface','Angular, AngularJS, Razor Pages and jQuery screens for policy management and administration.'],['API','ASP.NET Core Web API with Clean Architecture, secured with JWT and OAuth 2.0, documented with Swagger.'],['Messaging','RabbitMQ for asynchronous work, with idempotent consumers and failure-aware handling.'],['Data','SQL Server with tuned indexes and execution plans, EF Core and Dapper, and Redis for caching.'],['Delivery','Docker, Azure App Services, Key Vault and Blob Storage, with Serilog logging.']];
+const plates=[...document.querySelectorAll('#iso div')].reverse(),lay=document.getElementById('layers');
+function pick(i){plates.forEach((p,n)=>p.classList.toggle('on',n===i));[...lay.children].forEach((b,n)=>b.setAttribute('aria-pressed',n===i));document.getElementById('info').textContent=L[i][1]}
+L.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l[0];b.onclick=b.onpointerenter=()=>pick(i);lay.append(b);plates[i].onclick=()=>pick(i)});pick(1);
+document.getElementById('gap').oninput=e=>document.getElementById('iso').style.setProperty('--gap',e.target.value+'px');
+const f=['f1','f2','f3'].map(i=>document.getElementById(i)),send=document.getElementById('send');
+f.forEach(i=>i.oninput=()=>{const[a,b,c]=f.map(x=>x.value.trim());send.href='mailto:hbhathiyara1010@gmail.com?subject='+encodeURIComponent(c||'Opportunity')+'&body='+encodeURIComponent(`Hi Jafar, I’m ${a||'...'} from ${b||'...'}. Let’s talk about ${c||'...'}.`)});
+if(!still){
+ const secs=[...document.querySelectorAll('main section')],tp=document.querySelector('.tape');
+ const tilt=()=>{secs.forEach(s=>{const k=Math.max(0,Math.min(1,(s.getBoundingClientRect().top-innerHeight*.45)/(innerHeight*.55)));s.style.transform=`rotate(${k*5}deg) translateY(${k*60}px)`});tp.style.transform=`rotate(${Math.max(-4,Math.min(4,(tp.getBoundingClientRect().top-innerHeight/2)/120))}deg) scale(1.03)`};
+ addEventListener('scroll',tilt,{passive:true});tilt();
+}
+if(!still&&matchMedia('(pointer:fine)').matches){
+ const dot=document.getElementById('dot'),peek=document.getElementById('peek');let mx=0,my=0,x=0,y=0,px=0,py=0;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;dot.style.opacity=1;dot.classList.toggle('big-dot',!!e.target.closest('a,button,summary,canvas'));const s=e.target.closest('summary');peek.style.opacity=s?1:0;if(s)peek.textContent=s.querySelector('b').textContent});
+ (function follow(){x+=(mx-x)*.25;y+=(my-y)*.25;const dx=mx-px;px+=(mx-px)*.1;py+=(my-py)*.1;dot.style.transform=`translate(${x}px,${y}px)`;peek.style.transform=`translate(${Math.min(px+24,innerWidth-270)}px,${py-80}px) rotate(${Math.max(-12,Math.min(12,dx*.08))}deg)`;requestAnimationFrame(follow)})();
+ send.onpointermove=e=>{const r=send.getBoundingClientRect();send.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.4}px)`};send.onpointerleave=()=>send.style.transform='';
+}
+const tape=document.getElementById('tape');tape.textContent=tape.textContent.repeat(4);
+const p=document.getElementById('words');
+p.innerHTML=p.textContent.split(' ').map(w=>'<em>'+w+'</em>').join(' ');
+const em=[...p.children];
+function read(){if(still)return;const r=p.getBoundingClientRect(),k=(innerHeight*.85-r.top)/(r.height+innerHeight*.25);em.forEach((e,i)=>e.style.opacity=i/em.length<k?1:.2)}
+addEventListener('scroll',read,{passive:true});read();
+function clock(){document.getElementById('time').textContent=new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit'})}
+clock();setInterval(clock,30000);
 
-                <!-- Job 4 -->
-                <div class="flex justify-between items-center w-full timeline-item md:flex-row-reverse flex-col relative">
-                    <div class="order-1 md:w-[45%] hidden md:block text-left pl-8">
-                        <span class="text-accent font-bold text-xl tracking-wider">Jun 2018 – Mar 2020</span>
-                    </div>
-                    <div class="z-20 flex items-center justify-center order-1 bg-bgMain shadow-[0_0_15px_#2563EB] w-12 h-12 rounded-full border-4 border-primary absolute left-[24px] md:left-1/2 transform md:-translate-x-1/2 -translate-x-1/2">
-                        <i class="fa-solid fa-laptop-code text-xs text-white"></i>
-                    </div>
-                    <div class="order-1 glass glass-card rounded-2xl p-8 md:w-[45%] w-full ml-12 md:ml-0" data-tilt data-tilt-max="5">
-                        <span class="md:hidden text-accent font-bold text-sm tracking-wider block mb-2">Jun 2018 – Mar 2020</span>
-                        <h3 class="font-heading text-2xl font-bold text-textMain">Bhagwati Gourmet Food LLP</h3>
-                        <h4 class="text-primary font-semibold mb-4 text-lg">EDP Incharge</h4>
-                        <ul class="space-y-3 text-sm text-textMuted">
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Maintained</strong> legacy ASP.NET Web Forms applications, migrating key modules to ASP.NET MVC.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Developed</strong> catering calculation modules using jQuery AJAX for real-time pricing updates.</span></li>
-                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-accent mt-1"></i> <span><strong>Created</strong> customer feedback system with Razor views and interactive charts.</span></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
+const cv=document.getElementById('net'),g=cv.getContext('2d');
+const names=['C#','.NET 8','ASP.NET Core','Web API','SQL Server','Redis','RabbitMQ','Docker','Azure','EF Core','Dapper','Angular','xUnit','OAuth 2.0','Serilog','Oracle Cloud'];
+const pts=names.map((s,i)=>{const y=1-2*(i+.5)/names.length,r=Math.sqrt(1-y*y),a=i*2.4;return{s,x:Math.cos(a)*r,y,z:Math.sin(a)*r}});
+const links=[];pts.forEach((a,i)=>pts.forEach((b,j)=>{if(j>i&&Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z)<1.15)links.push([i,j])}));
+let ry=0,rx=-.25,v=.004,drag=null;
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId)};
+cv.onpointerup=cv.onpointercancel=()=>drag=null;
+cv.onpointermove=e=>{if(!drag)return;v=(e.clientX-drag[0])*.006;ry+=v;rx=Math.max(-1,Math.min(1,rx+(e.clientY-drag[1])*.004));drag=[e.clientX,e.clientY];if(still)draw(0)};
+function draw(t){
+ const d=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*d)){cv.width=W*d;cv.height=H*d}
+ if(cv.height!==Math.round(H*d))cv.height=H*d;
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,W,H);
+ const R=Math.min(W,H)*.4;
+ const q=pts.map(p=>{const x=p.x*Math.cos(ry)+p.z*Math.sin(ry),z=p.z*Math.cos(ry)-p.x*Math.sin(ry),y=p.y*Math.cos(rx)-z*Math.sin(rx),zz=p.y*Math.sin(rx)+z*Math.cos(rx),k=3/(3-zz);return{s:p.s,x:W/2+x*R*k*(W>600?1.5:1),y:H/2+y*R*k,k,z:zz}});
+ links.forEach(([i,j],n)=>{const a=q[i],b=q[j];g.globalAlpha=.25+(a.z+b.z+2)*.12;g.strokeStyle='#5fb7a8';g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke();
+  if(n%3===0&&!still){const f=(t/1800+n*.17)%1;g.fillStyle='#e3b873';g.beginPath();g.arc(a.x+(b.x-a.x)*f,a.y+(b.y-a.y)*f,2.5,0,7);g.fill()}});
+ q.sort((a,b)=>a.z-b.z).forEach(p=>{g.globalAlpha=.4+(p.z+1)*.3;g.fillStyle='#e3b873';g.beginPath();g.arc(p.x,p.y,4*p.k,0,7);g.fill();g.fillStyle='#f2f0e9';g.font='600 '+Math.round(13*p.k)+'px Instrument Sans,sans-serif';g.textAlign='center';g.fillText(p.s,p.x,p.y-9*p.k)});
+ g.globalAlpha=1;
+}
+function spin(t){if(!drag){ry+=v;v+=(.004-v)*.03}draw(t);requestAnimationFrame(spin)}
+if(still){draw(0);addEventListener('resize',()=>draw(0))}else requestAnimationFrame(spin);
 
-        <!-- Technical Expertise & Sphere -->
-        <section id="skills" class="py-24 px-6 md:px-20 max-w-7xl mx-auto">
-            <h2 class="font-heading text-4xl md:text-5xl font-bold text-textMain mb-20 text-center">Technical Arsenal</h2>
-            
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                <!-- Skill Categories -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <!-- Backend -->
-                    <div class="glass glass-card p-6 rounded-2xl" data-tilt>
-                        <h3 class="font-heading text-lg font-bold text-accent mb-4 border-b border-white/10 pb-2">Backend Development</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">ASP.NET Core 6/7/8</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">ASP.NET MVC</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Web API / REST</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Entity Framework Core</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Dapper</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">C#</span>
-                        </div>
-                    </div>
-                    <!-- Frontend -->
-                    <div class="glass glass-card p-6 rounded-2xl" data-tilt>
-                        <h3 class="font-heading text-lg font-bold text-accent mb-4 border-b border-white/10 pb-2">Frontend Development</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">AngularJS 1.x</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Razor Pages</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">JavaScript / jQuery</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">AJAX</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">HTML5 / CSS3</span>
-                        </div>
-                    </div>
-                    <!-- Database & Cloud -->
-                    <div class="glass glass-card p-6 rounded-2xl" data-tilt>
-                        <h3 class="font-heading text-lg font-bold text-accent mb-4 border-b border-white/10 pb-2">Database & Cloud</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">SQL Server / T-SQL</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Azure App Services</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Azure Blob Storage</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Azure SQL</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Performance Tuning</span>
-                        </div>
-                    </div>
-                    <!-- Architecture -->
-                    <div class="glass glass-card p-6 rounded-2xl" data-tilt>
-                        <h3 class="font-heading text-lg font-bold text-accent mb-4 border-b border-white/10 pb-2">Architecture & DevOps</h3>
-                        <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Clean Architecture</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Microservices</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">JWT / API Security</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">GitHub Actions CI/CD</span>
-                            <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-xs">Dependency Injection</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3D Tech Sphere -->
-                <div class="flex justify-center items-center h-[400px] w-full" id="tech-sphere"></div>
-            </div>
-        </section>
-
-        <!-- Key Projects -->
-        <section id="projects" class="py-24 px-6 md:px-20 max-w-7xl mx-auto">
-            <h2 class="font-heading text-4xl md:text-5xl font-bold text-textMain mb-4 text-center">Key Projects</h2>
-            <p class="text-accent text-center mb-20">Systems designed to scale and optimize business logic.</p>
-            
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                
-                <!-- Insurance Platform -->
-                <div class="glass glass-card rounded-2xl overflow-hidden flex flex-col h-full" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
-                    <div class="h-40 bg-gradient-to-br from-primary/30 to-bgMain flex items-center justify-center relative">
-                        <i class="fa-solid fa-shield-heart text-4xl text-white/50"></i>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="font-heading text-xl font-bold text-textMain mb-2">Insurance Management Platform</h3>
-                        <p class="text-sm mb-4 text-textMuted flex-grow">Reduced claim processing by 25% and saved <strong>$500K annually</strong>. Implemented real-time dashboards with AJAX updates.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">ASP.NET Core 7</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">AngularJS</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">Azure</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Loan Management -->
-                <div class="glass glass-card rounded-2xl overflow-hidden flex flex-col h-full" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
-                    <div class="h-40 bg-gradient-to-br from-green-500/30 to-bgMain flex items-center justify-center relative">
-                        <i class="fa-solid fa-money-check-dollar text-4xl text-white/50"></i>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="font-heading text-xl font-bold text-textMain mb-2">Loan Management System</h3>
-                        <p class="text-sm mb-4 text-textMuted flex-grow">Enabled <strong>$1M+ additional disbursements</strong>. Features AJAX-powered forms and automated workflows.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">ASP.NET MVC 5</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">Razor Pages</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">SQL Server</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AIRIS Platform -->
-                <div class="glass glass-card rounded-2xl overflow-hidden flex flex-col h-full" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
-                    <div class="h-40 bg-gradient-to-br from-purple-500/30 to-bgMain flex items-center justify-center relative">
-                        <i class="fa-solid fa-server text-4xl text-white/50"></i>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="font-heading text-xl font-bold text-textMain mb-2">AIRIS Enterprise Platform</h3>
-                        <p class="text-sm mb-4 text-textMuted flex-grow">Full-stack application achieving <strong>99.9% uptime</strong>. Integrated Azure Blob Storage for mass document management.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">ASP.NET Core</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">AngularJS</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">Azure Blob</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- CRM & Costing System -->
-                <div class="glass glass-card rounded-2xl overflow-hidden flex flex-col h-full" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
-                    <div class="h-40 bg-gradient-to-br from-orange-500/30 to-bgMain flex items-center justify-center relative">
-                        <i class="fa-solid fa-chart-line text-4xl text-white/50"></i>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="font-heading text-xl font-bold text-textMain mb-2">CRM & Costing System</h3>
-                        <p class="text-sm mb-4 text-textMuted flex-grow">Increased lead conversion by <strong>95%</strong>. Features interactive dashboards with AJAX data loading.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">ASP.NET Core 3.1</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">Razor Pages</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">jQuery</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- UHF Tracking -->
-                <div class="glass glass-card rounded-2xl overflow-hidden flex flex-col h-full" data-tilt data-tilt-glare data-tilt-max-glare="0.2">
-                    <div class="h-40 bg-gradient-to-br from-red-500/30 to-bgMain flex items-center justify-center relative">
-                        <i class="fa-solid fa-satellite-dish text-4xl text-white/50"></i>
-                    </div>
-                    <div class="p-6 flex-grow flex flex-col">
-                        <h3 class="font-heading text-xl font-bold text-textMain mb-2">UHF Tracking System</h3>
-                        <p class="text-sm mb-4 text-textMuted flex-grow">Real-time tracking system. Improved security compliance by <strong>30%</strong>. Built with WebSocket implementation for live updates.</p>
-                        <div class="flex flex-wrap gap-2 mt-auto">
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">ASP.NET MVC</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">AngularJS</span>
-                            <span class="px-2 py-1 bg-accent/10 text-accent text-xs rounded">WebSockets</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Achievements & Education -->
-        <section class="py-24 px-6 md:px-20 max-w-7xl mx-auto border-t border-white/5">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                <!-- Achievements -->
-                <div>
-                    <h2 class="font-heading text-3xl font-bold text-textMain mb-8 border-l-4 border-primary pl-4">Technical Achievements</h2>
-                    <ul class="space-y-4">
-                        <li class="glass p-4 rounded-xl flex items-start gap-4">
-                            <i class="fa-solid fa-bolt text-accent mt-1"></i>
-                            <span class="text-sm">Migrated legacy applications to <strong>ASP.NET Core</strong>, improving performance by <strong>40%</strong>.</span>
-                        </li>
-                        <li class="glass p-4 rounded-xl flex items-start gap-4">
-                            <i class="fa-solid fa-users text-accent mt-1"></i>
-                            <span class="text-sm">Built responsive UIs with AngularJS and Razor Pages serving <strong>10,000+ monthly users</strong>.</span>
-                        </li>
-                        <li class="glass p-4 rounded-xl flex items-start gap-4">
-                            <i class="fa-solid fa-gauge-high text-accent mt-1"></i>
-                            <span class="text-sm">Implemented AJAX-driven interfaces reducing page load times by <strong>60%</strong>.</span>
-                        </li>
-                        <li class="glass p-4 rounded-xl flex items-start gap-4">
-                            <i class="fa-solid fa-layer-group text-accent mt-1"></i>
-                            <span class="text-sm">Designed clean architecture solutions reducing technical debt by <strong>40%</strong>.</span>
-                        </li>
-                        <li class="glass p-4 rounded-xl flex items-start gap-4">
-                            <i class="fa-solid fa-database text-accent mt-1"></i>
-                            <span class="text-sm">Optimized database queries improving transaction processing by <strong>35%</strong>.</span>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Education -->
-                <div>
-                    <h2 class="font-heading text-3xl font-bold text-textMain mb-8 border-l-4 border-accent pl-4">Education & Certifications</h2>
-                    <div class="space-y-6">
-                        <div class="glass glass-card p-6 rounded-2xl relative overflow-hidden">
-                            <div class="absolute top-0 right-0 bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-bl-lg">2018</div>
-                            <h3 class="font-heading text-xl font-bold text-textMain mb-1">Master of Computer Applications (MCA)</h3>
-                            <p class="text-textMuted text-sm">Veer Narmad South Gujarat University</p>
-                        </div>
-                        <div class="glass glass-card p-6 rounded-2xl relative overflow-hidden">
-                            <div class="absolute top-0 right-0 bg-accent/20 text-accent text-xs font-bold px-3 py-1 rounded-bl-lg">2015</div>
-                            <h3 class="font-heading text-xl font-bold text-textMain mb-1">Bachelor of Computer Applications (BCA)</h3>
-                            <p class="text-textMuted text-sm">Shree Madhav Institute of Computer & IT</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-24 px-6 md:px-20 max-w-4xl mx-auto">
-            <div class="glass glass-card rounded-3xl p-10 md:p-16 relative overflow-hidden shadow-[0_0_50px_rgba(37,99,235,0.1)]">
-                <div class="absolute -top-24 -right-24 w-64 h-64 bg-primary/20 rounded-full filter blur-3xl"></div>
-                
-                <div class="text-center mb-12 relative z-10">
-                    <h2 class="font-heading text-4xl md:text-5xl font-bold text-textMain mb-4">Ready to Optimize?</h2>
-                    <p class="text-lg text-textMuted">Open to opportunities requiring complex system design and performance scaling.</p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative z-10">
-                    <!-- Contact Info -->
-                    <div class="space-y-6 flex flex-col justify-center">
-                        <a href="mailto:hbhathiyara1010@gmail.com" class="flex items-center gap-4 group">
-                            <div class="w-12 h-12 rounded-full glass flex items-center justify-center group-hover:bg-primary transition-colors shrink-0">
-                                <i class="fa-solid fa-envelope"></i>
-                            </div>
-                            <span class="text-[15px] md:text-lg group-hover:text-accent transition-colors break-all">hbhathiyara1010@gmail.com</span>
-                        </a>
-                        <a href="tel:+917016240376" class="flex items-center gap-4 group">
-                            <div class="w-12 h-12 rounded-full glass flex items-center justify-center group-hover:bg-primary transition-colors shrink-0">
-                                <i class="fa-solid fa-phone"></i>
-                            </div>
-                            <span class="text-[15px] md:text-lg group-hover:text-accent transition-colors">+91-7016240376</span>
-                        </a>
-                        <div class="flex items-center gap-4 group cursor-default">
-                            <div class="w-12 h-12 rounded-full glass flex items-center justify-center shrink-0">
-                                <i class="fa-solid fa-location-dot"></i>
-                            </div>
-                            <span class="text-[15px] md:text-lg">Surat, India</span>
-                        </div>
-                    </div>
-
-                    <!-- Minimal Form -->
-                    <form class="space-y-4" onsubmit="event.preventDefault(); alert('Message feature available in backend connection!');">
-                        <div>
-                            <input type="text" placeholder="Your Name" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors text-white" required>
-                        </div>
-                        <div>
-                            <input type="email" placeholder="Your Email" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors text-white" required>
-                        </div>
-                        <div>
-                            <textarea placeholder="How can I help you scale?" rows="4" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-accent transition-colors text-white" required></textarea>
-                        </div>
-                        <button type="submit" class="magnetic-btn w-full bg-primary hover:bg-accent text-white font-bold py-4 rounded-xl transition-colors flex justify-center items-center gap-2">
-                            <span>Send Message</span>
-                            <i class="fa-solid fa-paper-plane"></i>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer -->
-        <footer class="py-8 text-center border-t border-white/5">
-            <p class="text-sm text-textMuted">© 2026 Jafar Bhathiyara. Engineered with scalable precision.</p>
-        </footer>
-    </main>
-
-    <!-- Scripts Integration -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/TagCloud@2.2.0/dist/TagCloud.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-    <script>
-        // --- 1. Custom Cursor ---
-        const cursorDot = document.querySelector('.cursor-dot');
-        const cursorOutline = document.querySelector('.cursor-outline');
-        
-        window.addEventListener('mousemove', (e) => {
-            const posX = e.clientX;
-            const posY = e.clientY;
-            cursorDot.style.left = `${posX}px`; cursorDot.style.top = `${posY}px`;
-            cursorOutline.animate({ left: `${posX}px`, top: `${posY}px` }, { duration: 500, fill: "forwards" });
-        });
-
-        document.querySelectorAll('a, button, .glass-card, .timeline-item').forEach(el => {
-            el.addEventListener('mouseenter', () => {
-                cursorOutline.style.width = '60px'; cursorOutline.style.height = '60px';
-                cursorOutline.style.backgroundColor = 'rgba(56, 189, 248, 0.1)';
-            });
-            el.addEventListener('mouseleave', () => {
-                cursorOutline.style.width = '40px'; cursorOutline.style.height = '40px';
-                cursorOutline.style.backgroundColor = 'transparent';
-            });
-        });
-
-        // --- 2. Smooth Scrolling (Lenis) ---
-        const lenis = new Lenis({ duration: 1.2, smooth: true });
-        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-        requestAnimationFrame(raf);
-        gsap.registerPlugin(ScrollTrigger);
-        lenis.on('scroll', ScrollTrigger.update);
-        gsap.ticker.add((time) => { lenis.raf(time * 1000) });
-
-        // --- 3. Intro Sequence (GSAP) ---
-        const splitText = (selector) => {
-            const el = document.querySelector(selector);
-            const text = el.innerText; el.innerHTML = '';
-            text.split('').forEach(char => {
-                const span = document.createElement('span');
-                span.innerText = char === ' ' ? '\u00A0' : char;
-                span.className = 'char'; el.appendChild(span);
-            });
-        };
-        splitText('#hero-name');
-
-        const tl = gsap.timeline();
-        tl.to('.intro-line', { width: '100%', duration: 1.2, ease: 'power3.inOut' })
-          .to('#intro-screen', { opacity: 0, duration: 0.5, onComplete: () => { document.getElementById('intro-screen').style.display = 'none'; }})
-          .to('#main-content', { opacity: 1, duration: 0.1 })
-          .to('.char', { y: 0, opacity: 1, duration: 0.8, stagger: 0.04, ease: 'back.out(1.7)' })
-          .fromTo('#hero-roles', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, "-=0.4")
-          .fromTo('#hero-sub', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, "-=0.4")
-          .fromTo('#hero-cta', { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' }, "-=0.4")
-          .to('#particles-js', { opacity: 1, duration: 2 }, "-=0.5");
-
-        // --- 4. Scroll Animations ---
-        gsap.from(".about-line", { scrollTrigger: { trigger: "#about", start: "top 80%" }, y: 30, opacity: 0, duration: 1, stagger: 0.2 });
-
-        document.querySelectorAll('.counter').forEach(counter => {
-            ScrollTrigger.create({
-                trigger: counter, start: "top 90%",
-                onEnter: () => {
-                    gsap.to(counter, { innerHTML: +counter.getAttribute('data-target'), duration: 2, snap: { innerHTML: 1 }, ease: "power1.inOut", onUpdate: function() { counter.innerHTML = Math.round(this.targets()[0].innerHTML); } });
-                }
-            });
-        });
-
-        // Timeline Progress
-        gsap.from(".timeline-progress", { scrollTrigger: { trigger: "#experience", start: "top center", end: "bottom center", scrub: 1 }, scaleY: 0 });
-
-        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-            gsap.from(item, { scrollTrigger: { trigger: item, start: "top 85%" }, x: i % 2 === 0 ? -50 : 50, opacity: 0, duration: 1, ease: "power3.out" });
-        });
-
-        // --- 5. TagCloud (3D Sphere) ---
-        const techTags = [
-            'ASP.NET Core', 'MVC', 'C#', 'Azure SQL', 'Web API', 
-            'AngularJS', 'JavaScript', 'AJAX', 'Bootstrap',
-            'SQL Server', 'Entity Framework', 'Dapper', 
-            'Microservices', 'Clean Arch', 'JWT', 'Git', 'CI/CD'
-        ];
-        TagCloud('#tech-sphere', techTags, {
-            radius: window.innerWidth < 768 ? 140 : 220,
-            maxSpeed: 'normal', initSpeed: 'normal', direction: 135, keep: true
-        });
-
-        // --- 6. Magnetic Buttons ---
-        document.querySelectorAll('.magnetic-btn').forEach(btn => {
-            btn.addEventListener('mousemove', (e) => {
-                const rect = btn.getBoundingClientRect();
-                gsap.to(btn, { x: (e.clientX - rect.left - rect.width / 2) * 0.3, y: (e.clientY - rect.top - rect.height / 2) * 0.3, duration: 0.3, ease: 'power2.out' });
-            });
-            btn.addEventListener('mouseleave', () => { gsap.to(btn, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' }); });
-        });
-
-        // --- 7. Particles.js ---
-        particlesJS('particles-js', {
-            "particles": {
-                "number": { "value": 30, "density": { "enable": true, "value_area": 800 } },
-                "color": { "value": ["#2563EB", "#38BDF8"] },
-                "shape": { "type": "circle" },
-                "opacity": { "value": 0.3, "random": true },
-                "size": { "value": 3, "random": true },
-                "line_linked": { "enable": true, "distance": 150, "color": "#2563EB", "opacity": 0.1, "width": 1 },
-                "move": { "enable": true, "speed": 1 }
-            },
-            "interactivity": { "events": { "onhover": { "enable": true, "mode": "bubble" } }, "modes": { "bubble": { "distance": 200, "size": 6, "duration": 2 } } },
-            "retina_detect": true
-        });
-    </script>
+if(!still){
+ document.querySelectorAll('.cols>div,.stats>div').forEach(el=>{el.onpointermove=e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(600px) rotateY(${x*18}deg) rotateX(${-y*18}deg) translateZ(12px)`};el.onpointerleave=()=>el.style.transform=''});
+ const h=document.querySelector('h1');addEventListener('pointermove',e=>{h.style.transform=`perspective(900px) rotateY(${(e.clientX/innerWidth-.5)*14}deg) rotateX(${(.5-e.clientY/innerHeight)*8}deg)`});
+}
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="warp" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.001 0.07" numOctaves="1" result="n"/><feDisplacementMap id="disp" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){
+ document.querySelectorAll('h2').forEach(h=>{
+  h.setAttribute('aria-label',h.textContent);
+  h.innerHTML=h.textContent.split(' ').map(w=>'<span aria-hidden="true" style="display:inline-block;white-space:nowrap">'+[...w].map(c=>'<span style="display:inline-block">'+c+'</span>').join('')+'</span>').join(' ');
+  const letters=h.querySelectorAll('span span');
+  h.onpointerenter=()=>letters.forEach((l,i)=>{if(!l.getAnimations().length)l.animate([{transform:'none'},{transform:'translateY(-.08em) scaleY(1.08)'},{transform:'none'}],{duration:700,delay:i*35,easing:'ease-in-out'})});
+ });
+}
+const cv=document.getElementById('liquid');let r;
+try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){cv.remove();return}
+const scene=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,-2000,2000);
+const u={t:{value:0},a:{value:0},m:{value:new THREE.Vector2(.5,.5)},map:{value:null}};
+const blob=new THREE.Mesh(new THREE.SphereGeometry(1,96,96),new THREE.ShaderMaterial({uniforms:u,
+vertexShader:`uniform float t;varying vec3 n;
+vec3 f(vec3 p){p=normalize(p);return p*(1.+.2*sin(3.*p.x+t)*sin(3.*p.y+t*1.3)+.12*sin(4.*p.z-t));}
+void main(){vec3 p=normalize(position),a=normalize(cross(p,vec3(.3,1.,.2))),b=cross(p,a),q=f(p);n=normalize(cross(f(p+a*.01)-q,f(p+b*.01)-q));gl_Position=projectionMatrix*modelViewMatrix*vec4(q,1.);}`,
+fragmentShader:`varying vec3 n;void main(){vec3 N=normalize(n),L=normalize(vec3(-.4,.7,.6));float d=max(dot(N,L),0.),s=pow(max(dot(N,normalize(L+vec3(0,0,1))),0.),60.),rim=pow(1.-abs(N.z),3.);gl_FragColor=vec4(vec3(.03,.22,.24)+vec3(.08,.45,.42)*d+vec3(.89,.72,.45)*rim+vec3(s),1.);}`}));
+const text=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({uniforms:u,transparent:true,depthTest:false,
+vertexShader:`varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`uniform sampler2D map;uniform float t,a;uniform vec2 m;varying vec2 v;void main(){float near=exp(-8.*distance(v,m));float w=a*(.003+.008*near);vec2 p=v;p.x+=sin(v.y*10.-t*1.4)*w;gl_FragColor=texture2D(map,p);}`}));
+text.renderOrder=1;scene.add(blob,text);
+let W,H;
+function size(){
+ W=cv.clientWidth;H=cv.clientHeight;const d=Math.min(devicePixelRatio||1,2);r.setPixelRatio(d);r.setSize(W,H,false);
+ cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix();
+ const c=document.createElement('canvas');c.width=W*d;c.height=H*d;const g=c.getContext('2d');g.scale(d,d);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='100px Anton,Impact,sans-serif';
+ const lines=W<700?['JAFAR','BHATHIYARA']:['JAFAR BHATHIYARA'],lh=H*.84/lines.length;
+ lines.forEach((s,i)=>{g.save();g.translate(W/2,H*.08+lh*(i+.5));g.scale(W*.9/g.measureText(lines[lines.length-1]).width,lh/100);g.fillText(s,0,4);g.restore()});
+ if(u.map.value)u.map.value.dispose();const tx=new THREE.CanvasTexture(c);tx.minFilter=THREE.LinearFilter;u.map.value=tx;
+ text.scale.set(W,H,1);blob.scale.setScalar(Math.min(H*.3,W*.24));draw(0);
+}
+function draw(t){u.t.value=t/1000;blob.position.x+=((u.m.value.x-.5)*W*.25-blob.position.x)*.05;blob.position.y+=((u.m.value.y-.5)*H*.25-blob.position.y)*.05;r.render(scene,cam)}
+document.fonts.load('100px Anton').catch(()=>{}).then(()=>{
+ document.querySelector('h1').className='sr';size();addEventListener('resize',size);
+ if(calm)return;
+ cv.onpointermove=e=>{const b=cv.getBoundingClientRect();u.m.value.set((e.clientX-b.left)/b.width,1-(e.clientY-b.top)/b.height)};
+ let seen=true;new IntersectionObserver(e=>seen=e[0].isIntersecting).observe(cv);
+ (function loop(t){const k=Math.max(0,Math.min(1,(t-5000)/3000));u.a.value=k*k*(3-2*k);if(seen)draw(t);requestAnimationFrame(loop)})(0);
+});
+})();
+</script>
 </body>
 </html>
