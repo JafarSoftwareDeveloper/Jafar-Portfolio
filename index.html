@@ -1,6 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
+<style>
+main section,.tape{transform:none!important;transition:none!important}
+#world{display:none!important}
+#log,.steps li{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+canvas,canvas:hover,canvas:active,.tape:hover{filter:none!important}
+body::before{display:none!important}
+</style>
+<script>
+(()=>{
+// 1. Render fewer pixels on high-resolution screens
+const limit=matchMedia('(pointer:coarse)').matches?1.25:1.5;
+const real=window.devicePixelRatio||1;
+Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:()=>Math.min(real,limit)});
+
+// 2. Skip drawing the hidden full-page 3D background
+[window.WebGLRenderingContext,window.WebGL2RenderingContext].forEach(G=>{
+  if(!G)return;
+  ['drawArrays','drawElements'].forEach(name=>{
+    const draw=G.prototype[name];
+    G.prototype[name]=function(...args){if(this.canvas.id!=='world')draw.apply(this,args)};
+  });
+});
+
+// 3. Stop the two old loops ("spin") once the 3D sphere has replaced the old network
+const next=window.requestAnimationFrame.bind(window);
+window.requestAnimationFrame=fn=>fn.name==='spin'&&document.getElementById('core')?0:next(fn);
+})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Jafar Bhathiyara, Senior .NET Engineer</title>
@@ -974,6 +1002,242 @@ function loop(t){
 document.fonts.load('100px Anton').catch(()=>{}).then(()=>{size();addEventListener('resize',size);requestAnimationFrame(loop)});
 })();
 </script>
+<!-- Project doors: paste just before </body>, after your other scripts -->
+<style>
+.room{position:relative;margin-bottom:44px;border-radius:14px;background:#111;color:#edece8;perspective:1600px;overflow:hidden;scroll-margin:80px}
+.inside{padding:34px clamp(20px,4vw,48px);opacity:0;transform:scale(.93);transition:.9s .45s}
+.open .inside{opacity:1;transform:none}
+.inside h3{font:400 clamp(30px,5vw,58px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+.inside h4{color:#ff5a2b;margin:20px 0 4px}.inside p,.inside li{color:#c9c6bd}
+.path,.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.path span{border:1px solid #555;border-radius:8px;padding:6px 12px;animation:step 4s infinite;animation-delay:calc(var(--i)*.7s)}
+@keyframes step{0%,16%{background:#ff4a1c;border-color:#ff4a1c;color:#111}28%,100%{background:transparent}}
+.chips button{font:inherit;font-size:15px;color:#edece8;background:none;border:1px solid #666;border-radius:40px;padding:6px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#ff4a1c;border-color:#ff4a1c;color:#111}
+.why{min-height:3.4em;margin-top:10px}
+.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:2;border:0;cursor:pointer;background:#ff4a1c;color:#111;box-shadow:inset 0 0 0 14px #ff4a1c,inset 0 0 0 17px #111;font:400 clamp(22px,4vw,46px)/1.1 Anton,Impact,sans-serif;text-transform:uppercase;padding:30px;transition:transform 1.3s cubic-bezier(.7,0,.2,1),visibility 0s}
+.leaf:after{content:"";position:absolute;top:50%;width:14px;height:60px;border-radius:8px;background:#111}
+.left{left:0;transform-origin:left}.left:after{right:28px}.right{right:0;transform-origin:right}.right:after{left:28px}
+.open .leaf{visibility:hidden;transition:transform 1.3s cubic-bezier(.7,0,.2,1),visibility 0s 1.3s}
+.open .left{transform:rotateY(100deg)}.open .right{transform:rotateY(-100deg)}
+.shut{margin-top:18px;background:none;border:0;color:#ff5a2b;font:600 16px inherit;cursor:pointer;text-decoration:underline}
+</style>
+<script>
+(()=>{
+const sec=document.getElementById('work');if(!sec)return;
+const why={'ASP.NET Core':'The web framework behind the APIs and apps.','Web API':'REST endpoints between screens and data.','Clean Architecture':'Keeps business rules separate from frameworks.','SQL Server':'Stores the data; tuned with indexes and query work.','Redis':'Caching for data that is read often.','JWT / OAuth 2.0':'Secures calls across service boundaries.','AngularJS':'Front-end screens and modules.','Razor Pages':'Server-rendered screens.','.NET 8':'Runtime for the services.','RabbitMQ':'Passes messages between services asynchronously.','Serilog':'Application logging.','Docker':'Packages each service in a container.','Oracle Cloud':'Where the project is hosted.','Flutter':'Client app that calls the REST APIs.','Azure Blob Storage':'Secure document upload, storage and preview.','xUnit':'Unit tests for release confidence.','Postman':'API testing.'};
+const D=[
+ ['Insurance platform','Velit Solutions, Nov 2024 to present','An enterprise insurance platform with an application user base of about 1,000 to 10,000.',
+  ['Designed and delivered the platform with ASP.NET Core Web API and Clean Architecture','Built administration and policy management screens','Lead a team of 3 to 5 developers, with design reviews and mentoring'],
+  'Overall performance up 40%. The microservices work contributed to a 35% lower average API response time.',
+  ['Screens','Web API','Redis','SQL Server'],['ASP.NET Core','Web API','Clean Architecture','SQL Server','Redis','JWT / OAuth 2.0','AngularJS','Razor Pages']],
+ ['Event-driven microservices','Personal project','A .NET 8 application where services talk through messages.',
+  ['Set clear service boundaries','Designed idempotent processing, so a repeated message does no extra harm','Added failure-aware message handling and a Flutter client'],
+  'Containerized with Docker and hosted on Oracle Cloud.',
+  ['Flutter','REST API','RabbitMQ','Services','Redis'],['.NET 8','RabbitMQ','Redis','Serilog','Docker','Oracle Cloud','Flutter']],
+ ['Loan management system','Aether Industries, Jun 2023 to Nov 2024','A lending system processing 5,000+ transactions per day.',
+  ['Developed backend services and AngularJS modules','Built document upload, storage and preview','Introduced xUnit and Postman testing into the workflow'],
+  'Better release confidence through testing.',
+  ['AngularJS','Backend service','Blob Storage'],['AngularJS','Azure Blob Storage','xUnit','Postman']],
+ ['CRM and machine costing','Weavetech Engineers, Mar 2020 to Jun 2023','A CRM with real-time machine costing for the sales team.',
+  ['Automated complex pricing calculations','Turned operational needs into full-stack features','Used lazy loading, minification and tuned stored procedures'],
+  'Faster front end and automated pricing.',
+  ['AngularJS','ASP.NET Core','SQL Server'],['ASP.NET Core','SQL Server','AngularJS']]];
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+sec.querySelectorAll('details').forEach(d=>d.remove());
+const nav=document.createElement('div');nav.className='tabs';sec.append(nav);
+const rooms=D.map(([name,org,what,did,result,path,tech],n)=>{
+  const r=document.createElement('article');r.className='room';
+  r.innerHTML=`<div class="inside"><h3>${name}</h3><p>${org}</p><p>${what}</p>
+  <h4>What I did</h4><ul>${did.map(x=>`<li>${x}</li>`).join('')}</ul><h4>Result</h4><p>${result}</p>
+  <h4>How it flows (simplified)</h4><div class="path">${path.map((x,i)=>`<span style="--i:${i}">${x}</span>`).join('→')}</div>
+  <h4>Technology (tap one)</h4><div class="chips">${tech.map(x=>`<button type="button">${x}</button>`).join('')}</div><p class="why" aria-live="polite"></p>
+  <button type="button" class="shut">Close door</button></div>
+  <button type="button" class="leaf left" aria-label="Open ${name}">Room ${n+1}</button><button type="button" class="leaf right" tabindex="-1" aria-hidden="true">${name}</button>`;
+  sec.append(r);
+  const inside=r.querySelector('.inside');
+  const set=o=>{r.classList.toggle('open',o);inside.inert=!o};
+  r.querySelectorAll('.leaf').forEach(b=>b.onclick=()=>set(true));
+  r.querySelector('.shut').onclick=()=>set(false);
+  const chips=r.querySelectorAll('.chips button');
+  chips.forEach(c=>c.onclick=()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));r.querySelector('.why').textContent=c.textContent+': '+why[c.textContent]});
+  set(calm);
+  const b=document.createElement('button');b.type='button';b.textContent=name;
+  b.onclick=()=>{set(true);r.scrollIntoView({block:'start'})};nav.append(b);
+  return{r,set};
+});
+// Open each door once, when the visitor reaches it
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;io.unobserve(e.target);
+  setTimeout(()=>rooms.find(x=>x.r===e.target).set(true),500);
+}),{rootMargin:'0px 0px -40% 0px'});
+rooms.forEach(x=>io.observe(x.r));
+})();
+</script>
+<!-- 3D project corridor: paste AFTER the project doors block, just before </body> -->
+<style>
+#hall{display:block;width:100%;height:clamp(420px,64vw,640px);border-radius:24px;background:#111;touch-action:pan-y;cursor:pointer}
+</style>
+<!-- Walk-in project rooms: replaces the earlier corridor block. Paste AFTER the project doors block -->
+<style>
+#stage{position:relative}
+#hall{display:block;width:100%;height:clamp(560px,82vh,760px);border-radius:24px;background:#111;touch-action:pan-y;cursor:pointer}
+#inroom{position:absolute;inset:0;overflow:auto;border-radius:24px;background:#111;color:#edece8;opacity:0;visibility:hidden;transform:scale(1.12);transition:.7s}
+#inroom.on{opacity:1;visibility:visible;transform:none}
+#inroom .room{margin:0;background:none}#inroom .leaf,#inroom .shut{display:none}
+#inroom .inside>*{animation:rise .7s both}#inroom .inside>:nth-child(n+4){animation-delay:.25s}#inroom .inside>:nth-child(n+8){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.roombar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;padding:14px;background:#111}
+.roombar button,#enter{font:600 16px 'Instrument Sans',sans-serif;border:0;border-radius:40px;padding:12px 22px;background:#ff4a1c;color:#111;cursor:pointer}
+#enter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
+</style>
+<!-- Smooth walk-in rooms: replaces the walk-in block. Paste AFTER the project doors block -->
+<style>
+#stage{position:relative}
+#hall{display:block;width:100%;height:clamp(560px,82vh,760px);border-radius:24px;background:#edece8;touch-action:pan-y;cursor:grab}
+#work{transform:none!important;transition:none!important}
+#inroom{position:absolute;inset:0;overflow:auto;border-radius:24px;background:#111;color:#edece8;opacity:0;visibility:hidden;transform:scale(1.04);transition:opacity .8s ease,transform .8s ease,visibility .8s}
+#inroom.on{opacity:1;visibility:visible;transform:none}
+#inroom .room{margin:0;background:none}#inroom .leaf,#inroom .shut{display:none}
+#inroom .inside>*{animation:rise .7s both}#inroom .inside>:nth-child(n+4){animation-delay:.25s}#inroom .inside>:nth-child(n+8){animation-delay:.5s}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+.roombar{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;gap:8px;padding:14px;background:#111}
+.roombar button,#enter{font:600 16px 'Instrument Sans',sans-serif;border:0;border-radius:40px;padding:12px 22px;background:#ff4a1c;color:#111;cursor:pointer}
+#enter{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap}
+</style>
+<script>
+(()=>{
+const sec=document.getElementById('work'),rooms=sec?[...sec.querySelectorAll('.room')]:[];
+if(!rooms.length||!window.THREE)return;
+let R;try{R=new THREE.WebGLRenderer({antialias:true})}catch(e){return}
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=R.domElement;cv.id='hall';cv.setAttribute('role','img');cv.setAttribute('aria-label','3D corridor with a door for each project. Use the buttons below to walk to a door.');
+const names=rooms.map(r=>r.querySelector('h3').textContent);
+const old=sec.querySelector('.tabs');old.hidden=true;old.style.display='none';
+const bar=document.createElement('div');bar.className='tabs';
+const stage=document.createElement('div'),panel=document.createElement('div'),top=document.createElement('div'),enterBtn=document.createElement('button');
+stage.id='stage';panel.id='inroom';top.className='roombar';enterBtn.id='enter';enterBtn.type='button';enterBtn.hidden=true;
+panel.append(top,...rooms);stage.append(cv,enterBtn,panel);
+sec.querySelector('h2').after(stage,bar);
+let inside=false,wait=0;
+
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(55,1,.1,100);
+S.background=new THREE.Color(0xedece8);S.fog=new THREE.Fog(0xedece8,14,46);
+S.add(new THREE.AmbientLight(0xffffff,.55));
+const box=(w,h,d,color,x,y,z,parent)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshPhongMaterial({color}));m.position.set(x,y,z);(parent||S).add(m);return m};
+const len=names.length*9+8,mid=-len/2+6;
+box(9,.2,len,0xe2e0da,0,-.1,mid);box(9,.2,len,0xf6f5f1,0,6.1,mid);
+[-4.6,4.6].forEach(x=>box(.2,6,len,0xd8d6cf,x,3,mid));
+for(let z=4;z>-len+8;z-=4.5){box(2.4,.08,.35,0xffffff,0,5.95,z).material.emissive.set(0xffffff);box(9,.03,.06,0xff4a1c,0,.02,z)}
+
+function sign(text,w){
+  const c=document.createElement('canvas');c.width=768;c.height=128;const g=c.getContext('2d');
+  g.fillStyle='#edece8';g.fillRect(0,0,768,128);g.fillStyle='#111111';g.textAlign='center';g.textBaseline='middle';
+  g.font='700 54px Instrument Sans,Arial,sans-serif';g.fillText(text,384,68,730);
+  const t=new THREE.CanvasTexture(c);t.minFilter=THREE.LinearFilter;
+  return new THREE.Mesh(new THREE.PlaneGeometry(w,w/6),new THREE.MeshBasicMaterial({map:t}));
+}
+
+const grid=new THREE.GridHelper(len,Math.round(len),0xcbc9c2,0xd8d6cf);grid.position.set(0,.01,mid);grid.scale.x=9/len;S.add(grid);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.32,32,32),new THREE.MeshPhongMaterial({color:0x111111,shininess:90,specular:0x888888}));ball.position.set(0,.32,0);S.add(ball);
+
+const doors=names.map((name,i)=>{
+  const side=i%2?1:-1,z=-7-i*9,g=new THREE.Group();
+  g.position.set(side*4.45,0,z);g.rotation.y=-side*Math.PI/2;S.add(g);
+  // frame, glowing doorway, hinged door
+  box(.25,4.6,.4,0x1b1b1b,-1.6,2.3,.1,g);box(.25,4.6,.4,0x1b1b1b,1.6,2.3,.1,g);box(3.45,.25,.4,0x1b1b1b,0,4.6,.1,g);
+  const glow=new THREE.Mesh(new THREE.PlaneGeometry(3,4.45),new THREE.MeshBasicMaterial({color:0xffd9c2,fog:false}));glow.position.set(0,2.23,.02);g.add(glow);
+  const hinge=new THREE.Group();hinge.position.set(-1.48,0,.2);g.add(hinge);
+  const leaf=box(2.96,4.4,.16,0x1b1b1b,1.48,2.22,0,hinge);
+  box(2.1,1.4,.06,0x33312d,1.48,3.1,.1,hinge);box(2.1,1.4,.06,0x33312d,1.48,1.2,.1,hinge);
+  box(.18,.18,.25,0xff4a1c,2.65,2.2,.18,hinge);
+  const s=sign(name,3.6);s.position.set(0,5.25,.15);g.add(s);
+  const cubes=[0,1,2,3,4].map(n=>{const m=box(.34,.34,.34,n%2?0x111111:0xff4a1c,0,0,.3,g);m.visible=false;return m});
+  const light=new THREE.PointLight(0xff8a50,0,9);light.position.set(0,2.5,1.2);g.add(light);
+  const mats=hinge.children.slice(0,3).map(m=>m.material);
+  return{g,hinge,mats,cubes,light,side,z,open:0};
+});
+
+let sel=-1,seen=false,started=false,whole=false,yaw=0,pitch=0,drag=null,moved=0,timer=0,shot=null,then=0;
+const eye=new THREE.Vector3(0,3,5),look=new THREE.Vector3(0,2.6,-12),a=new THREE.Vector3(),b=new THREE.Vector3();
+const stop=()=>clearTimeout(timer);
+function leave(){clearTimeout(wait);inside=false;panel.classList.remove('on')}
+function go(i){
+  leave();sel=i;whole=false;yaw=pitch=0;
+  rooms.forEach((r,n)=>{r.style.display=n===i?'':'none';if(n===i&&!r.classList.contains('open'))r.querySelector('.leaf').click()});
+  [...bar.children].forEach((x,n)=>x.setAttribute('aria-pressed',n===i));
+  enterBtn.textContent='Enter: '+names[i];enterBtn.hidden=false;
+}
+function enter(){
+  if(sel<0||inside)return;
+  inside=true;enterBtn.hidden=true;panel.scrollTop=0;
+  wait=setTimeout(()=>panel.classList.add('on'),calm?0:800);
+}
+const button=(parent,t,f)=>{const x=document.createElement('button');x.type='button';x.textContent=t;x.onclick=f;parent.append(x)};
+names.forEach((n,i)=>button(bar,n,()=>{stop();go(i)}));
+button(bar,'Play journey',()=>{stop();let i=0;const step=()=>{go(i);if(++i<names.length)timer=setTimeout(step,3800)};step()});
+button(bar,'Whole view',()=>{stop();leave();whole=true;sel=-1;enterBtn.hidden=true;rooms.forEach(r=>r.style.display='none');[...bar.children].forEach(x=>x.setAttribute('aria-pressed',false))});
+button(top,'← Back to corridor',()=>{stop();go(sel)});
+button(top,'Next room →',()=>{stop();go((sel+1)%names.length);wait=setTimeout(enter,1900)});
+enterBtn.onclick=enter;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&inside)go(sel)});
+rooms.forEach(r=>r.style.display='none');
+
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+const pick=e=>{
+  mouse.set(e.offsetX/cv.clientWidth*2-1,1-e.offsetY/cv.clientHeight*2);ray.setFromCamera(mouse,C);
+  let best=-1,near=1e9;doors.forEach((d,i)=>{const h=ray.intersectObject(d.g,true)[0];if(h&&h.distance<near){near=h.distance;best=i}});return best;
+};
+cv.onpointerdown=e=>{drag=[e.clientX,e.clientY];moved=0;stop();cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{
+  if(!drag){cv.style.cursor=pick(e)<0?'grab':'pointer';return}
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);drag=[e.clientX,e.clientY];
+  yaw=Math.max(-.9,Math.min(.9,yaw+dx*.004));pitch=Math.max(-.3,Math.min(.3,pitch+dy*.003));
+};
+cv.onpointerup=e=>{drag=null;if(moved>8)return;const i=pick(e);if(i<0)return;if(i===sel)enter();else go(i)};
+cv.onpointercancel=()=>drag=null;
+const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.setSize(w,h,false);C.aspect=w/h;C.fov=C.aspect<1?78:55;C.updateProjectionMatrix()};
+size();addEventListener('resize',size);
+new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(seen&&!started){started=true;setTimeout(()=>{if(sel<0)go(0)},1200)}},{threshold:.4}).observe(cv);
+
+const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
+const view=new THREE.Vector3(),dir=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+(function loop(t){
+  requestAnimationFrame(loop);
+  const dt=Math.min(50,t-then);then=t;
+  if(!seen)return;
+  const d=doors[sel],tall=C.aspect<1;
+  if(d&&inside){a.set(d.side*3.6,2.7,d.z);b.set(d.side*12,2.7,d.z)}
+  else if(d){a.set(-d.side*1.8,2.7,d.z+(tall?5.6:4.6));b.set(d.side*4.4,2.7,d.z)}
+  else{a.set(0,whole?4.6:3,whole?9:5);b.set(0,2,-14)}
+  const key=sel+'|'+inside+'|'+whole+'|'+tall;
+  if(!shot||shot.key!==key)shot={key,t,eye:eye.clone(),look:look.clone(),dur:calm?1:inside?1300:1800};
+  const k=ease(Math.min(1,Math.max(0,(t-shot.t)/shot.dur)));
+  eye.lerpVectors(shot.eye,a,k);look.lerpVectors(shot.look,b,k);
+  const soft=1-Math.exp(-dt/220);
+  view.x+=(yaw-view.x)*soft;view.y+=(pitch-view.y)*soft;
+  C.position.copy(eye);dir.copy(look).sub(eye).applyAxisAngle(up,view.x);dir.y+=view.y*dir.length();
+  C.lookAt(dir.add(eye));
+  // the ball rolls to the chosen door with a small hop
+  const bx=d?d.side*2.6:0,bz=d?d.z+1.6:0,px=ball.position.x,pz=ball.position.z;
+  ball.position.x+=(bx-px)*soft*.6;ball.position.z+=(bz-pz)*soft*.6;
+  const gap=Math.hypot(bx-ball.position.x,bz-ball.position.z);
+  ball.position.y=.32+Math.min(1.2,gap*.18)*Math.abs(Math.sin(t/220));
+  ball.visible=!inside;
+  doors.forEach((o,i)=>{
+    const open=i===sel&&(inside||k>.6);
+    o.open+=((open?1:0)-o.open)*(calm?1:1-Math.exp(-dt/300));
+    o.hinge.rotation.y=-o.open*1.9;o.light.intensity=o.open*1.4;
+    o.mats.forEach((m,n)=>m.color.setHex(i===sel?(n?0xd63a00:0xff4a1c):(n?0x33312d:0x1b1b1b)));
+    o.cubes.forEach((c,n)=>{c.visible=o.open>.5&&!inside;const q=t/1100+n*1.256;c.position.set(Math.cos(q)*1.1,2.3+Math.sin(q*2)*.7,.9+Math.sin(q)*.5);c.rotation.set(q,q*1.4,0)});
+  });
+  R.render(S,C);
+})(0);
+})();
+</script>
+
+
 
 </body>
 </html>
